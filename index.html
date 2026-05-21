@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | 自己紹介</title>
+    <!-- CSSファイルを読み込んでいます -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================================
+         【ヘッダー】ナビゲーションメニュー
+         ========================================================== -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- 【編集箇所 1】サイト左上のロゴや名前 -->
+            <div class="site-logo">👤 My Portfolio</div>
+            
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#interests">Interests</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================================
+             【メインビジュアル】一番最初に目に入るエリア
+             ========================================================== -->
+        <section class="hero-section">
+            <div class="container">
+                <!-- 画像がなくても見栄えがする文字によるアイコン表示 -->
+                <div class="profile-icon-placeholder">✨</div>
+                
+                <!-- 【編集箇所 2】あなたの名前やニックネーム -->
+                <h1 class="hero-title">Hello, I'm [あなたの名前]</h1>
+                
+                <!-- 【編集箇所 3】簡単な一言（Twitterやnoteのバイオに合わせると◎） -->
+                <p class="hero-subtitle">大学でWebデザインとマーケティングを学んでいます。日々のインプットや制作したものをここにまとめています。</p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             【About】自己紹介セクション
+             ========================================================== -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-content">
+                    <!-- 【編集箇所 4】詳しい自己紹介文章 -->
+                    <p>都内の大学に通う大学生です。現在はデザインの基礎や、HTML/CSSを用いたWebサイト制作を勉強しています。</p>
+                    <p>Twitterやnoteでは、日常の気づきや学んだことについて発信しています。お気軽にフォローや「スキ」をいただけると嬉しいです！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             【Interests】興味・関心、学んでいること
+             ========================================================== -->
+        <section id="interests" class="interests-section">
+            <div class="container">
+                <h2 class="section-title">Interests & Learning</h2>
+                
+                <!-- 興味のある分野を並べるカード型のレイアウトです -->
+                <div class="grid-layout">
+                    <!-- カード1 -->
+                    <div class="card">
+                        <div class="card-icon">💻</div>
+                        <!-- 【編集箇所 5】興味のあるテーマ1 -->
+                        <h3>フロントエンド</h3>
+                        <p>HTMLやCSSを使って、ユーザーが見やすく、使いやすいWebサイトのデザインや実装を研究しています。</p>
+                    </div>
+                    
+                    <!-- カード2 -->
+                    <div class="card">
+                        <div class="card-icon">✍️</div>
+                        <!-- 【編集箇所 6】興味のあるテーマ2 -->
+                        <h3>コンテンツ発信</h3>
+                        <p>noteを使って、自分の言葉で思考を整理し、他の人に分かりやすく伝えるライティングを意識しています。</p>
+                    </div>
+                    
+                    <!-- カード3 -->
+                    <div class="card">
+                        <div class="card-icon">🎨</div>
+                        <!-- 【編集箇所 7】興味のあるテーマ3 -->
+                        <h3>UI/UX デザイン</h3>
+                        <p>美しいだけでなく、直感的に操作できる画面設計や、スマホでの見やすさ（レスポンシブ）に興味があります。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             【Projects】プロジェクト（制作物やnote記事など）
+             ========================================================== -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                
+                <div class="grid-layout">
+                    <!-- プロジェクト1（例：noteの代表記事） -->
+                    <div class="card project-card">
+                        <span class="badge badge-note">note記事</span>
+                        <!-- 【編集箇所 8】プロジェクト1のタイトル -->
+                        <h3>【初投稿】大学生がWeb制作を始めて気づいた3つのこと</h3>
+                        <p>初めて作成したHTMLサイトの振り返りと、独学を継続するために工夫したモチベーション管理について書きました。</p>
+                        <!-- 【編集箇所 9】記事のURLへのリンク -->
+                        <a href="https://note.com/" target="_blank" class="project-link">記事を読む &rarr;</a>
+                    </div>
+                    
+                    <!-- プロジェクト2（例：自主制作サイトや成果物） -->
+                    <div class="card project-card">
+                        <span class="badge badge-web">Web Site</span>
+                        <!-- 【編集箇所 10】プロジェクト2のタイトル -->
+                        <h3>カフェ紹介ポートフォリオサイト</h3>
+                        <p>大学の講義の一環で、地域の個人経営カフェを応援するために制作した、シンプルで温かみのある紹介ホームページです。</p>
+                        <!-- 【編集箇所 11】制作物のURL（GitHub Pagesなど）へのリンク -->
+                        <a href="https://github.com/" target="_blank" class="project-link">ソースコードを見る &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             【Contact】連絡先・SNSリンク（スマホで押しやすいボタン式）
+             ========================================================== -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Contact</h2>
+                <p class="contact-lead">お気軽にフォローやメッセージをいただけますと幸いです！</p>
+                
+                <div class="contact-buttons">
+                    <!-- 【編集箇所 12】Twitter(X)のURL -->
+                    <a href="https://x.com/" target="_blank" class="btn btn-twitter">Twitter (X) をフォローする</a>
+                    
+                    <!-- 【編集箇所 13】noteのURL -->
+                    <a href="https://note.com/" target="_blank" class="btn btn-note">note を読む</a>
+                    
+                    <!-- 【編集箇所 14】GitHubのURL -->
+                    <a href="https://github.com/" target="_blank" class="btn btn-github">GitHub を見る</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================
+         【フッター】著作権表示
+         ========================================================== -->
+    <footer class="site-footer">
+        <!-- 【編集箇所 15】あなたの名前（西暦は自動更新しないので適宜変更してください） -->
+        <p>&copy; 2026 [あなたの名前]. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

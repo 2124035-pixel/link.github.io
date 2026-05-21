@@ -1,0 +1,734 @@
+Gemini との会話
+私は大学生です。GitHub Pagesで公開する自己紹介サイトを作ります。
+
+まず、HTML/CSS/JavaScriptで作れる1ページのHPの仕様書を作ってください。
+
+
+
+条件：
+
+- 無料で公開する
+
+- GitHub Pagesで公開する
+
+- 1ページ構成
+
+- スマホでも見やすい
+
+- 自己紹介、興味関心、学んでいること、プロジェクト、連絡先を含める
+
+- 色は白背景、アクセントカラーは青系、余白を広めに（←好みに応じて指定）
+
+- 個人情報を出しすぎない
+
+- 初心者でも編集しやすい構成にする
+
+- 初心者でも編集しやすいようにコメントを入れる
+
+
+
+出力は以下の形式にしてください。
+
+1. サイトの目的
+
+2. 想定読者
+
+3. ページ構成
+
+4. デザイン方針
+
+5. 必要なファイル
+
+6. 実装時の注意点
+
+GitHub Pagesを使った自己紹介サイトの制作、素晴らしい挑戦ですね！就職活動やインターン、学外の活動などでも名刺代わりに使えるので、大学生のうちに作っておくと非常に重宝します。
+
+ご提示いただいた条件（白ベース、青のアクセント、広めの余白、個人情報への配慮など）をすべて反映した、初心者でも迷わず作れる1ページ構成のWebサイト仕様書を作成しました。
+
+GitHub Pagesで作る 自己紹介ポートフォリオサイト仕様書
+1. サイトの目的
+ポートフォリオの確立: 自身のスキル、学んでいること、制作物をWeb上に集約し、学外の人（企業、共同研究者、他の学生など）に自分を伝える。
+
+Web制作の学習: HTML/CSS/JavaScriptの基本構造と、GitHub Pagesを使ったデプロイ（公開）の流れを実践形式で学ぶ。
+
+2. 想定読者
+企業の採用担当者・インターン選考担当者
+
+大学の友人・他大学の学生、コミュニティの仲間
+
+SNS等で自分の活動に興味を持ってくれた人
+
+3. ページ構成（1ページ・スクロール構成）
+ヘッダーからフッターまで、1ページで完結するシンプルな縦長レイアウトです。
+
+セクション名	内容（コンテンツ）	個人情報への配慮・ポイント
+ヘッダー (Header)	サイトタイトル（例：[名前]'s Portfolio）、ナビゲーションリンク	本名はアルファベット表記やイニシャル、ニックネームでもOK。
+メインビジュアル (Hero)	キャッチコピー、簡単な一言挨拶	大学名や学部は書いても、学年やサークルなどの特定されやすい情報は任意。
+自己紹介 (About)	プロフィール、関心のある分野、学んでいること	生年月日や住所は絶対に載せない。「都内の大学で情報デザインを専攻」など、大まかな表現に留める。
+プロジェクト (Projects)	過去の制作物、レポート、所属活動の成果など（2〜3個）	画像（スクリーンショット等）、タイトル、説明、使った技術や工夫、あればGitHubリンク。
+連絡先 (Contact)	外部SNSリンク、お問い合わせ用窓口	個人の電話番号やキャリアメールはNG。GitHub、Qiita、X（活動用）、または連絡用のGmailなどをアイコンで並べる。
+フッター (Footer)	コピーライト表記（例：© 2026 Your Name）	シンプルに1行で構成。
+4. デザイン方針
+カラーパレット:
+
+ベースカラー：#FFFFFF（白・清潔感と読みやすさ重視）
+
+メイン/アクセントカラー：#0066CC 系の爽やかなブルー（知的な印象、リンクやボタンに使用）
+
+テキストカラー：#333333（完全な黒ではなく、少しグレーを混ぜて目の負担を軽減）
+
+レイアウト＆余白:
+
+各セクションの上下に十分な余白（padding: 60px 0; など）を確保し、スマホ画面でも窮屈に見えない「引き算のデザイン」を意識する。
+
+レスポンシブ対応（スマホ最適化）:
+
+FlexboxやCSS Gridを使用し、スマホ画面では要素が自動的に縦一列に並ぶようにする。
+
+文字サイズや画像の横幅をパーセンテージ（max-width: 100%;）で指定し、画面からはみ出さないようにする。
+
+5. 必要なファイル
+初心者でも管理しやすいよう、1フォルダ内に格納する最もシンプルな3ファイル構成にします。
+
+Plaintext
+portfolio/
+├── index.html        （Webサイトの骨組み。分かりやすい日本語コメント付き）
+├── style.css         （デザイン、余白、レスポンシブの設定）
+└── script.js         （動きをつける場合に使用。今回は最小限）
+【参考】初心者向けファイル記述イメージ（コメント付き）
+index.html
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <p>こんにちは！手軽で綺麗なサイト作りを勉強中です。</p>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>大学で○○を専攻しています。現在は主にフロントエンドの技術やデザインに興味があります。</p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="project-card">
+            <h3>大学の演習で作ったWebサイト</h3>
+            <p>HTML/CSSを使って、地域のカフェを紹介するサイトを作りました。</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>お問い合わせは以下のリンクからお願いします。</p>
+        <div class="links">
+            <a href="https://github.com/あなたのユーザー名" target="_blank">GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Your Name</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+style.css
+CSS
+/* 💡全体の共通設定 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #333333; /* 文字色は目に優しいダークグレー */
+    background-color: #ffffff; /* 背景は白 */
+    line-height: 1.6;
+}
+
+/* 💡余白の設定（各セクションに広めの余白を持たせる） */
+section {
+    padding: 80px 20px; /* 上下に80px、左右に20pxの余白 */
+    max-width: 800px;   /* 画面が大きくなりすぎないように制限 */
+    margin: 0 auto;     /* 中央寄せ */
+}
+
+/* 💡アクセントカラー（リンクや目立たせたい部分） */
+a {
+    color: #0066CC; /* アクセントカラーの青 */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline; /* マウスを乗せたときに下線を出す */
+}
+
+/* 💡スマホ対応（レスポンシブ）の基本設定 */
+@media (max-width: 768px) {
+    section {
+        padding: 50px 15px; /* スマホ画面では余白を少し狭くして見やすくする */
+    }
+}
+6. 実装時の注意点
+パスの指定は「相対パス」にする:
+GitHub Pagesで公開する際、画像やCSSの読み込みパスを C:\Users\... などの絶対パスにしてしまうと、公開後に表示されなくなります。必ず href="style.css" や src="image.jpg" のように相対パスで記述してください。
+
+ファイル名はすべて小文字にする:
+GitHubのサーバー（Linux環境）は、大文字と小文字を厳格に区別します。Index.html や Style.css にするとリンク切れの原因になるため、すべて小文字（index.html）で統一します。
+
+著作権とライブラリ:
+プロジェクトセクションなどで使う画像は、自分で撮影したものか、著作権フリーの素材サイト（Unsplashなど）から取得したものを使用してください。
+
+公開前の最終チェック:
+GitHubにプッシュする前に、ブラウザのデベロッパーツール（F12キー）を使い、スマホ画面（iPhoneやPixelなどのシミュレーター）でレイアウトが崩れていないか必ず確認しましょう。
+
+目的としてはツイッターやnoteのアカウントに、自己紹介のホームページとしてリンクを貼る用です
+
+Twitter（X）やnoteのプロフィールに貼るリンクとしての用途ですね！目的がより明確になり、素晴らしいと思います。
+
+SNSのプロフィール欄に貼るリンクの場合、「スマホからアクセスされる確率が9割以上」「一瞬でどんな人か理解でき、他のSNSへ回遊してもらうためのハブ（中心地）になる」という特徴があります。
+
+この目的に特化するために、先ほどの仕様書に3つのカスタマイズ（追加提案）をさせてください。
+
+SNS連携用サイトへの3つの追加提案
+① メインビジュアルに「SNSと同じアイコン」を置く
+Twitterやnoteから飛んできた人が、「あ、あの人のサイトで合っているな」と直感的に安心できるよう、ページの一番上にSNSと同じプロフィール画像（丸型など）を配置するのがおすすめです。
+
+② 各SNSへの動線をボタン（バナー）形式にする
+文字のリンクだけだとスマホでタップしづらいため、ボタン風のデザインにして親指で押しやすくします。
+
+CSS
+/* スマホで押しやすい青いボタンのCSS例 */
+.sns-button {
+    display: block;
+    background-color: #0066CC; /* アクセントカラーの青 */
+    color: #ffffff;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px; /* 角を少し丸く */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+③ 「noteの最新記事」や「固定ツイート」の紹介枠を作る
+「プロジェクト」セクションの中に、「noteで一番スキが多かった記事」や「Twitterで反響が大きかったポスト」の紹介を入れると、あなたの文章力や普段の関心が読者に一発で伝わります。
+
+💡 編集時のワンポイントアドバイス
+SNSのプロフィールに貼るURLは短い方が見栄えが良いです。GitHub Pagesで公開すると、URLは自動的に以下のようになります。
+https://[あなたのGitHubユーザー名].github.io/
+
+このURLをそのままTwitterやnoteの「ウェブサイト」欄に登録すれば、スッキリとした美しいプロフィールが完成しますよ！
+
+まずはファイルを3つ（index.html, style.css, script.js）作るところから始めてみてください。応援しています！
+
+先ほど送った仕様書に基づいて、GitHub Pagesで公開できる自己紹介サイトを作ってください。
+
+
+
+条件：
+
+- index.html と style.css の2ファイルに分ける
+
+- JavaScriptは使わなくてよい
+
+- 外部ライブラリは使わない
+
+- 画像がなくても成立する
+
+- コメントを多めに入れる
+
+- 初心者が編集すべき箇所を分かりやすく示す
+
+Twitterやnoteのプロフィールにリンクを貼る用途に最適化した、HTMLとCSSの2ファイルで構成される自己紹介サイトのテンプレートを作成しました！
+
+画像（プロフィール写真や制作物の画像）が手元になくても、絵文字（✨、💻など）をプレースホルダーとして使うことで寂しくならず、おしゃれに見えるデザインに仕上げています。スマホで見ると、自動的にすべての要素が押しやすい縦一列に並び替わります。
+
+以下からコードファイルを直接ダウンロードできます。
+
+生成されたファイル
+HTMLファイル（骨組み・テキスト）
+HTML のアイコン
+ portfolio/index 
+HTML
+
+CSSファイル（見た目・デザイン）
+CSS のアイコン
+ portfolio/style 
+CSS
+
+💡 初心者が編集すべき箇所のガイド
+ファイルの中には ``（HTML）や /* 💡 コメント */（CSS）という目印をたくさん入れています。以下のポイントを書き換えるだけであなただけのサイトが完成します。
+
+index.html の編集ポイント
+名前・一言の変更 (【編集箇所 2・3】)
+サイトの真ん中にある「Hello, I'm [あなたの名前]」や、その下の紹介文をTwitterのプロフィール（バイオ）に合わせる形で書き換えてください。
+
+興味のあることの変更 (【編集箇所 5・6・7】)
+「フロントエンド」「UI/UXデザイン」などを、自分が今大学で学んでいること（例：「経済学」「写真サークル」「長期インターン」など）に変更し、説明文を書き換えてください。
+
+プロジェクト（代表作）のリンク先 (【編集箇所 8 〜 11】)
+一番読んでほしい「noteの渾身の記事」や、「所属している活動のURL」をセットします。href="https://..." の二重引用符の中にURLを貼り付けてください。
+
+SNSボタンのリンク先 (【編集箇所 12・13・14】)
+ページ最下部にある、スマホで一番押しやすいボタンです。ご自身のTwitter(X)やnote、GitHubのアカウントURLに書き換えてください。
+
+style.css のカスタマイズ（お好みで）
+アクセントカラー（青）を変えたい場合
+#0066CC というカラーコードで指定されています。もし「もう少し薄い青がいい」「自分のラッキーカラーにしたい」という場合は、CSS内のこのコードを検索して、別のカラーコード（例: 水色なら #3399FF など）に置き換えてみてください。
+
+🚀 GitHub Pages で公開する手順（超簡易版）
+パソコンのデスクトップなどに portfolio という名前のフォルダを作ります。
+
+その中に、ダウンロードした index.html と style.css の2つのファイルを入れます。
+
+GitHubにログインし、新しいリポジトリ（名前は portfolio など）をPublic（公開）で作ります。
+
+フォルダ内の2つのファイルをGitHubにドラッグ＆ドロップしてコミット（保存）します。
+
+リポジトリの Settings（設定） ＞ Pages メニューを開き、Build and deployment の Branch を main (または master) に設定して「Save」を押します。
+
+数分待つと、画面上に https://[あなたのユーザー名].github.io/portfolio/ というURLが発行されます。
+
+このURLをTwitterやnoteのプロフィール欄に貼り付ければ完了です！編集でわからないことがあればいつでも聞いてくださいね。
+
+このコードファイルをどこに入力したらサイトが完成しますか？
+
+コードのファイルを手に入れても、次にそれをどう扱えばいいか迷ってしまいますよね。大丈夫です、1から順番に説明します！
+
+パソコンの中に「コードを書くための専用のノート（テキストエディタ）」を用意して、そこに先ほどのコードを貼り付けて保存する作業を行います。
+
+一番シンプルで簡単な手順は以下の通りです。
+
+💻 サイト完成までの3ステップ
+ステップ1：準備（フォルダを作る）
+まず、パソコンのデスクトップなどの分かりやすい場所に、新しくフォルダを作ります。
+
+フォルダ名：portfolio （半角小文字）
+
+ステップ2：コードを入力して保存する
+コードを入力するために、テキストエディタを使います。Windowsなら「メモ帳」、Macなら「テキストエディット」でも可能ですが、今後のために「VS Code（Visual Studio Code）」という無料の定番ソフトをダウンロードして使うのが一番おすすめです。
+
+ここでは「VS Code」を使った手順で解説します。
+
+① index.html を作る
+VS Codeを開き、メニューの「ファイル」＞「新規テキストファイル」を開きます。
+
+先ほどの HTMLのコード をすべてコピーして貼り付けます。
+
+「ファイル」＞「保存」を押します。
+
+ファイル名を index.html にして、ステップ1で作った portfolio フォルダの中に保存します。
+
+② style.css を作る
+再びVS Codeで「新規テキストファイル」を開きます。
+
+先ほどの CSSのコード をすべてコピーして貼り付けます。
+
+「ファイル」＞「保存」を押します。
+
+ファイル名を style.css にして、同じく portfolio フォルダの中に保存します。
+
+⚠️ 超重要注意ポイント
+ファイル名は必ずすべて半角の小文字（index.html / style.css）にしてください。大文字が混ざると、GitHubに載せたときにサイトが表示されなくなってしまいます。
+
+ステップ3：自分のパソコンで確認する
+正しく保存できると、portfolio フォルダの中身は次のようになっているはずです。
+
+portfolio/ (フォルダ)
+
+index.html
+
+style.css
+
+この状態になったら、index.html をダブルクリックしてみてください。
+普段使っているブラウザ（ChromeやSafariなど）が立ち上がり、あなたが作った自己紹介サイトが画面に表示されます！
+
+✨ サイトが表示されたら
+まずは自分のパソコン上で表示を確認し、中身の文章（名前やSNSリンクなど）を書き換えたい場合は、VS Codeでファイルを開き直して編集・保存します。ブラウザを再読み込み（リフレッシュ）すると、変更がすぐに反映されます。
+
+自分のパソコンで完璧に仕上がったら、次はいよいよそれをGitHubにアップロードして、世界中に公開するステップに進みます。
+
+まずはパソコン上でサイトを表示させるところまで、挑戦してみてください！
+
+
+
+
+宮崎産業経営大学 のチャットはモデルのトレーニングには使用されません。Gemini は AI であり、間違えることがあります。プライバシーと Gemini新しいウィンドウで開く
+
+/* ==========================================================
+   💡 全体・共通の設定
+   ========================================================== */
+*, *::before, *::after {
+    box-sizing: border-box; /* 余白やボーダーを含めてサイズを計算する設定 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    background-color: #ffffff; /* 背景色：白 */
+    color: #333333;            /* 文字色：目に優しい濃いグレー */
+    line-height: 1.7;          /* 行間を広めにして読みやすく */
+}
+
+/* 各セクションを囲む共通のコンテナ（横幅を制限して中央に寄せる） */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================
+   💡 ヘッダーのデザイン
+   ========================================================== */
+.site-header {
+    background-color: rgba(255, 255, 255, 0.95); /* 少し透ける白 */
+    border-bottom: 1px solid #eef2f5;
+    position: sticky; /* スクロールしても上部に固定 */
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 15px 24px;
+    display: table; /* WeasyPrintや古い環境でも崩れにくいテーブルレイアウト */
+    width: 100%;
+}
+
+.site-logo {
+    display: table-cell;
+    vertical-align: middle;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #333333;
+}
+
+.site-nav {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.site-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.site-nav a {
+    text-decoration: none;
+    color: #666666;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.site-nav a:hover {
+    color: #0066CC; /* ホバー時にアクセントカラーの青にする */
+}
+
+/* ==========================================================
+   💡 各セクションの余白と見出し
+   ========================================================== */
+section {
+    padding: 80px 0; /* 上下に広めの余白を確保（仕様書の条件） */
+}
+
+.section-title {
+    font-size: 1.75rem;
+    color: #111111;
+    margin-top: 0;
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+/* 見出しの下にある細い青い線 */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background-color: #0066CC; /* アクセントカラー */
+    border-radius: 2px;
+}
+
+/* ==========================================================
+   💡 メインビジュアル (Hero Section)
+   ========================================================== */
+.hero-section {
+    background-color: #f4f8fc; /* 淡いブルーの背景で清潔感を演出 */
+    text-align: center;
+    padding: 100px 0;
+}
+
+.profile-icon-placeholder {
+    font-size: 3rem;
+    background-color: #ffffff;
+    width: 90px;
+    height: 90px;
+    line-height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 24px auto;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+}
+
+.hero-title {
+    font-size: 2.2rem;
+    color: #004499; /* 濃いめの青 */
+    margin: 0 0 16px 0;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #555555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ==========================================================
+   💡 自己紹介 (About)
+   ========================================================== */
+.about-section {
+    background-color: #ffffff;
+}
+
+.section-content {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: #444444;
+    text-align: center;
+}
+
+.section-content p {
+    margin-bottom: 20px;
+}
+
+/* ==========================================================
+   💡 レイアウト（グリッド / カード型）
+   ========================================================== */
+.grid-layout {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+/* カードの共通デザイン */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #eef2f5;
+    border-radius: 12px;
+    padding: 30px 24px;
+    margin: 15px;
+    display: inline-block;
+    vertical-align: top;
+    width: calc(33.333% - 30px); /* 3列に並べる計算 */
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 102, 204, 0.08);
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.2rem;
+    color: #111111;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666666;
+}
+
+/* ==========================================================
+   💡 プロジェクト (Projects) セクション用調整
+   ========================================================== */
+.projects-section {
+    background-color: #f8fafc; /* 少しトーンの違う薄いグレー背景 */
+}
+
+/* プロジェクトは2列にする */
+.projects-section .card {
+    width: calc(50% - 30px);
+    min-height: 200px;
+    position: relative;
+}
+
+/* バッジ（分類タグ） */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.badge-note {
+    background-color: #ffebeb;
+    color: #ea4c4c;
+}
+
+.badge-web {
+    background-color: #e6f0fa;
+    color: #0066CC;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #0066CC;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================
+   💡 連絡先 (Contact)・SNSボタン
+   ========================================================== */
+.contact-section {
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.contact-lead {
+    margin-bottom: 32px;
+    color: #666666;
+}
+
+.contact-buttons {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* スマホでも押しやすい大きめの汎用ボタン */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* 各SNSのブランドカラーをセット */
+.btn-twitter {
+    background-color: #111111; /* 現在のX(旧Twitter)カラー */
+    color: #ffffff;
+}
+
+.btn-note {
+    background-color: #23bb9c; /* noteのブランドカラー */
+    color: #ffffff;
+}
+
+.btn-github {
+    background-color: #24292e; /* GitHubカラー */
+    color: #ffffff;
+}
+
+/* ==========================================================
+   💡 フッター
+   ========================================================== */
+.site-footer {
+    background-color: #111111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 0.85rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ==========================================================
+   📱 レスポンシブ対応（スマートフォン向けの表示切り替え）
+   ========================================================== */
+@media (max-width: 768px) {
+    section {
+        padding: 50px 0; /* スマホでは上下の余白を少し縮める */
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    /* スマホではカードを横並びから「1列の縦並び」にする */
+    .card, .projects-section .card {
+        width: 100% !important;
+        margin: 0 0 20px 0;
+    }
+    
+    /* ヘッダーをスマホ用にシンプル化 */
+    .header-container {
+        display: block;
+        text-align: center;
+    }
+    
+    .site-logo {
+        display: block;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .site-nav {
+        display: block;
+        text-align: center;
+    }
+    
+    .site-nav li {
+        margin: 0 10px;
+    }
+}
